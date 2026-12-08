@@ -21,3 +21,22 @@ footer{text-align:center;color:#9a919f;font-size:10px;line-height:1.9;padding:8p
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 @media(max-width:600px){.desktop-card h2 br{display:none}}
 .mobile-break{display:none}@media(max-width:600px){.mobile-break{display:initial}}
+
+/* Match the portfolio palette and typography, retaining the original grid and hover transforms. */
+:root{--paper:#fff;--ink:#202124;--muted:#69717c;--purple:#002fa7;--line:#e4e8ef}
+body{font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+a:focus-visible{outline:2px solid #002fa7;outline-offset:5px}
+.site-header{border-color:var(--line)}.wordmark{font-weight:500;color:var(--ink);letter-spacing:-.7px}.wordmark span{font-size:13px}.back-link{font-size:14px}.back-link:hover{color:var(--purple)}
+h1{font-weight:400;letter-spacing:-.045em;line-height:1.4}.intro>p:last-child{font-size:15px;line-height:1.9}
+.role-card{border-radius:12px;background:#fff;box-shadow:0 3px 12px #1b2f7504}
+.user-card{background:#f8f9fc}.officer-card{background:#f5f7fa}.manager-card{background:#f6f8fc}.system-card{background:#fff}
+.card-top{font-size:17px;font-weight:500}.platform{color:var(--muted)}
+.card-copy h2,.desktop-card .card-copy h2{font-weight:400;letter-spacing:-.035em}
+.card-copy p,.desktop-card .card-copy p{font-size:14px;color:var(--muted);line-height:1.95}
+.card-action{font-size:14px;color:var(--purple);min-height:44px}.card-action>span{font-size:17px}
+.phone{box-shadow:0 16px 28px #18223518}.desktop{border-color:#252a34;box-shadow:0 16px 30px #18223518}.window-chrome{background:#252a34}.window-chrome i{background:#9ca5b4}
+.system-card .desktop{border-color:#dce2eb;box-shadow:0 12px 26px #18223510}.system-card .window-chrome{background:#dce2eb}
+.role-card:focus-visible{border-color:#002fa780;box-shadow:0 12px 30px #002fa712}
+footer{color:#7b838f;font-size:12px;line-height:1.9}
+@media(hover:hover){.role-card:hover{border-color:#002fa770;background:#fff;box-shadow:0 16px 35px #002fa712}.role-card:hover .card-top,.role-card:hover .card-copy h2{color:var(--purple)}}
+@media(max-width:600px){.back-link{font-size:12px}.intro>p:last-child{font-size:14px}.role-card{border-radius:10px}.card-top{font-size:15px}.card-copy p,.desktop-card .card-copy p{font-size:13px;line-height:1.9}.card-action{font-size:13px}.card-action>span{font-size:16px}footer{font-size:11px}}
