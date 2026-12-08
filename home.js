@@ -12,6 +12,17 @@
   const sceneMotion = window.createPortfolioScenes(scenes, star);
   const index = [...document.querySelectorAll('.project-index a')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const orbitArt = document.querySelector('.orbit-art');
+  let orbitVisible = false;
+  const syncOrbitMotion = () => orbitArt.classList.toggle('is-moving', orbitVisible && !document.hidden && !reduced.matches);
+  const orbitObserver = new IntersectionObserver(entries => {
+    orbitVisible = entries[0].isIntersecting;
+    syncOrbitMotion();
+  }, {threshold: .08});
+  orbitObserver.observe(orbitArt);
+  document.addEventListener('visibilitychange', syncOrbitMotion);
+  reduced.addEventListener('change', syncOrbitMotion);
+
   const ns = 'http://www.w3.org/2000/svg';
   const trail = document.createElementNS(ns, 'svg');
   trail.classList.add('star-trail');
