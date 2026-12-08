@@ -23,6 +23,38 @@
   document.addEventListener('visibilitychange', syncOrbitMotion);
   reduced.addEventListener('change', syncOrbitMotion);
 
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+  const orbitResponse = orbitArt.querySelector('.orbit-response');
+  let pointerFrame = 0, pointerBounds = null, pointerX = 0, pointerY = 0;
+  function resetOrbitPointer() {
+    cancelAnimationFrame(pointerFrame);pointerFrame = 0;pointerBounds = null;
+    ['--orbit-x','--orbit-y','--orbit-rx','--orbit-ry','--orbit-rz'].forEach(name=>orbitResponse.style.removeProperty(name));
+  }
+  orbitArt.addEventListener('pointerenter',()=>{pointerBounds=orbitArt.getBoundingClientRect();});
+  orbitArt.addEventListener('pointermove',event=>{
+    if(event.pointerType==='touch'||!finePointer.matches||reduced.matches||!orbitVisible||document.hidden)return;
+    pointerX=event.clientX;pointerY=event.clientY;
+    if(pointerFrame)return;
+    pointerFrame=requestAnimationFrame(()=>{
+      pointerFrame=0;
+      const bounds=pointerBounds||(pointerBounds=orbitArt.getBoundingClientRect());
+      const x=Math.max(-1,Math.min(1,(pointerX-bounds.left)/bounds.width*2-1));
+      const y=Math.max(-1,Math.min(1,(pointerY-bounds.top)/bounds.height*2-1));
+      orbitResponse.style.setProperty('--orbit-x',`${(x*8).toFixed(2)}px`);
+      orbitResponse.style.setProperty('--orbit-y',`${(y*6).toFixed(2)}px`);
+      orbitResponse.style.setProperty('--orbit-rx',`${(-y*4).toFixed(2)}deg`);
+      orbitResponse.style.setProperty('--orbit-ry',`${(x*4).toFixed(2)}deg`);
+      orbitResponse.style.setProperty('--orbit-rz',`${(x*1.2).toFixed(2)}deg`);
+    });
+  },{passive:true});
+  orbitArt.addEventListener('pointerleave',resetOrbitPointer);
+  window.addEventListener('scroll',resetOrbitPointer,{passive:true});
+  window.addEventListener('resize',resetOrbitPointer,{passive:true});
+  document.addEventListener('visibilitychange',resetOrbitPointer);
+  reduced.addEventListener('change',resetOrbitPointer);
+  finePointer.addEventListener('change',resetOrbitPointer);
+
+
   const ns = 'http://www.w3.org/2000/svg';
   const trail = document.createElementNS(ns, 'svg');
   trail.classList.add('star-trail');
