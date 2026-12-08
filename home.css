@@ -102,3 +102,13 @@
 @keyframes orbit-star-spin{to{transform:rotate(360deg)}}
 @media(max-width:760px){.orbit-label i{flex-basis:10px;width:10px;height:10px}}
 @media(prefers-reduced-motion:reduce){.orbit-svg ellipse,.orbit-label,.orbit-label i svg{animation:none!important}}
+
+/* Readable project captions without changing the minimal composition. */
+.scene-caption h2{font-size:25px}.scene-caption h2 span{font-size:21px}
+.scene-caption p{font-size:15px;line-height:1.9;margin-top:10px}
+.scene-links{font-size:15px;gap:26px}.scene-links a{display:inline-flex;align-items:center;min-height:44px}
+.scene-links a:last-child{padding:10px 20px}
+@media(max-width:760px){.scene-caption h2{font-size:22px}.scene-caption h2 span{font-size:18px}.scene-caption p{font-size:14px;max-width:100%;line-height:1.85}.scene-links{font-size:14px;margin-top:20px;gap:26px}.scene-links a:last-child{padding:9px 18px}}
+
+.role-path,.permission-strip{font-size:13px}
+@media(max-width:760px){.role-path,.permission-strip{font-size:12px}.composition-window{overflow:visible}}

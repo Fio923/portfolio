@@ -15,3 +15,27 @@
 .journey-steps button[aria-pressed=true] span{background:var(--blue);border-color:var(--blue);color:#fff}
 .journey-steps button:not(:last-child)::after{content:'→';position:absolute;right:8px;top:18px;color:#b9c4d5;font-size:13px}
 @media(max-width:600px){.journey-steps button span{width:18px;height:18px;margin-right:5px}.journey-steps button:not(:last-child)::after{right:3px;top:14px;font-size:10px}}
+
+/* Comfortable reading and touch targets; preserve the existing type hierarchy. */
+.header{font-size:14px}.brand-cn{font-size:13px}
+.story-category{font-size:13px}.story-summary{font-size:16px;max-width:490px;line-height:1.95}
+.story-primary{font-size:15px;min-height:46px;padding:11px 22px}
+.story-facts>div{font-size:14px;grid-template-columns:80px minmax(0,1fr)}
+.story-nav{font-size:14px;padding:14px 0}.story-nav a{display:inline-flex;align-items:center;min-height:40px;color:#626b78}
+.story-section{scroll-margin-top:100px}.section-heading>p{font-size:13px}.section-copy>p{font-size:16px;line-height:2}
+.story-note,.section-copy>.story-note{font-size:13px}.problem-list h3{font-size:19px}.problem-list p{font-size:15px}
+.orbit-node{font-size:14px;padding:10px 16px}.capability-center small{font-size:12px}
+.capability-detail p{font-size:16px;line-height:1.95}.capability-detail small{font-size:13px}
+.journey-steps button{font-size:14px;min-height:48px;padding-right:23px}.journey-steps button span{font-size:12px}
+.journey-explanation>p{font-size:16px;line-height:1.95}.journey-explanation>p:first-child{font-size:13px}.text-action{font-size:14px;min-height:40px}
+.highlight-list h3{font-size:20px}.highlight-list p{font-size:15px}
+.rule-heading h3{font-size:20px}.rule-heading small{font-size:13px;max-width:340px}
+.care-actions button,.rule-switch button,.library-row button{font-size:14px;min-height:44px}
+.care-timeline li,.rule-result p,.reference-toggle,.library-feedback{font-size:15px}.library-row strong{font-size:17px}.library-row small{font-size:13px}
+.tech-flow small{font-size:13px}.tech-flow strong{font-size:18px}
+.delivery-detail summary,.delivery-detail p{font-size:15px}.delivery-detail summary{min-height:28px}
+.try-section p,.try-actions{font-size:15px}.try-actions>a{display:inline-flex;align-items:center;min-height:44px}
+.case-footer{font-size:13px}.case-footer>a{min-height:40px;display:inline-flex;align-items:center}
+.zoom-hint{font-size:12px}.image-dialog>button{font-size:14px;min-height:36px}
+@media(max-width:900px){.rule-heading{display:block}.rule-heading small{margin-top:10px;max-width:none}}
+@media(max-width:600px){html{scroll-padding-top:130px}.header{font-size:12px;gap:10px}.header>a:last-child{padding:7px 10px}.story-category{font-size:12px}.story-summary{font-size:15px;line-height:1.95}.story-facts>div{font-size:13px;grid-template-columns:70px minmax(0,1fr)}.story-primary{font-size:14px;min-height:44px;padding:10px 18px;gap:16px}.story-nav{font-size:13px;gap:6px 17px;padding:12px 0}.story-nav a{min-height:34px}.story-section{scroll-margin-top:130px}.section-heading>p{font-size:12px}.section-copy>p{font-size:15px}.story-note,.section-copy>.story-note{font-size:12px}.problem-list h3{font-size:18px}.problem-list p{font-size:14px}.orbit-node{font-size:12px;padding:8px 12px}.capability-center small{font-size:11px}.capability-detail p{font-size:15px}.capability-detail small{font-size:12px}.journey-steps button{font-size:12px;padding-right:14px;min-height:46px}.journey-steps button span{font-size:11px}.journey-explanation>p{font-size:15px}.journey-explanation>p:first-child{font-size:12px}.text-action{font-size:14px}.highlight-list h3,.rule-heading h3{font-size:18px}.highlight-list p{font-size:14px}.rule-heading small{font-size:12px}.care-actions button,.rule-switch button,.library-row button{font-size:13px;padding:9px 13px}.care-timeline li,.rule-result p,.reference-toggle,.library-feedback{font-size:14px}.library-row strong{font-size:15px}.library-row small{font-size:12px}.tech-flow small{font-size:12px}.tech-flow strong{font-size:16px}.delivery-detail summary,.delivery-detail p{font-size:14px}.try-section p,.try-actions{font-size:14px}.try-actions{flex-wrap:wrap;gap:12px 18px}.case-footer{font-size:12px}.zoom-hint{font-size:11px}}
