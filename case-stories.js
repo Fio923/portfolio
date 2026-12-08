@@ -19,7 +19,7 @@
     plant: {
       name: 'Plantcare 植物记录', category: 'AI 植物养护 / 移动应用', line: '记录生长，借助 AI 照护，也与同好分享。',
       intro: '从植物建档、日常养护到社区交流，串起完整的养植生活。将按时间积累的植物卡片发送给 AI，分析健康趋势与可能病因，让每一次照护更有依据。',
-      audience: '家庭养植者、养植新手与植物爱好者', scope: '植物 · 记录 · AI 助手 · 社区 · 我的', hero: plantHome, demo: 'plantcare/?v=phone2', embed: 'plantcare/?v=phone2',
+      audience: '家庭养植者、养植新手与植物爱好者', roles: '普通用户 · 高级会员', scope: '植物 · 记录 · AI 助手 · 社区 · 我的', hero: plantHome, demo: 'plantcare/?v=phone2', embed: 'plantcare/?v=phone2',
       whyTitle: '植物的问题，藏在一段时间的变化里。',
       why: '养植物的过程中，照顾与观察往往是零散发生的：浇过水、换了位置、拍了一张新叶，却不容易连成一份可回看的记录。Plantcare 将这些信息按时间汇入同一张植物卡片。发送给 AI 时，档案与历史记录一起进入对话，让健康分析有连续的观察依据。社区承接养护心得与交流，个人中心汇总养护积累，让照顾植物、获得建议和分享经验连接起来。',
       problems: [ ['植物信息分散', '为每株植物建立独立档案，将照片与养护信息归到同一处。'], ['养护行为容易忘记', '用记录入口承接浇水、施肥、修剪等日常操作。'], ['异常原因难判断', '把连续的植物记录交给 AI，结合变化趋势分析健康状态与可能病因。'] ],
@@ -34,7 +34,7 @@
     gtt: {
       name: 'TPS 智能停车系统', category: '课程项目 / 面向 GTT 停车场景', line: '一次停车，连接找位、核验与运营。',
       intro: '围绕车牌与停车会话，让停车用户、巡查人员和管理者在同一套服务流程中协作。',
-      audience: '城市驾车出行者、公共交通与停车服务运营机构', scope: '用户端 · 巡查端 · 运营端 · 系统后台', hero: manager, demo: 'tps/', embed: 'tps/view.html?role=user',
+      audience: '城市驾车出行者、公共交通与停车服务运营机构', roles: '停车用户 · 巡查员 · 区域管理员 · 系统管理员', scope: '用户端 · 巡查端 · 运营端 · 系统后台', hero: manager, demo: 'tps/', embed: 'tps/view.html?role=user',
       whyTitle: '让停车服务的每一步，都能在线衔接。',
       why: 'TPS 是面向意大利 GTT 停车场景开展的课程项目，并作为课程成果提交。项目关注停车服务中的数字化衔接：用户在哪里停车、停车是否仍然有效、管理者如何维护区域与价格。无纸票停车流程将找位、付费、核验与管理连接起来，让停车服务更加便捷。',
       problems: [ ['找位与付费衔接不直观', '在地图选择区域后，继续选择车辆与时长，确认费用并启动停车。'], ['现场核验需要明确依据', '以车牌查询会话，分别呈现有效、宽限与过期等状态。'], ['区域配置与现场服务脱节', '将区域边界、车位、费率与会话管理放入同一业务体系。'] ],
@@ -49,7 +49,7 @@
     digital: {
       name: '数字人管理平台', category: '平台产品 / 内容制作与资源协作', line: '从资源选择，到内容发布。',
       intro: '把数字人播报、问答应用、资源与组织权限放进同一个工作空间，让内容生产有清楚的路径。',
-      audience: '有客服问答、接待导览或信息播报需求的运营商、企业、博物馆与学校', scope: '播报 · 问答 · 资源 · 知识库 · 组织权限', hero: digitalHome, demo: 'digital/?v=studio2', embed: 'digital/?v=studio2',
+      audience: '有客服问答、接待导览或信息播报需求的运营商、企业、博物馆与学校', roles: '员工 · 组织管理员 · 系统管理员', scope: '播报 · 问答 · 资源 · 知识库 · 组织权限', hero: digitalHome, demo: 'digital/?v=studio2', embed: 'digital/?v=studio2',
       whyTitle: '有了数字人能力，还需要一个好用的工作空间。',
       why: '当一个平台同时服务内容制作与数字人问答，使用者需要组合形象、音色、背景和知识内容；管理者还要维护资源、成员与使用范围。项目基于既有平台与客户定制需求，梳理可复用的基础版本，让功能、资源依赖与角色差异在同一套流程中被理解。',
       problems: [ ['功能多，任务路径不清楚', '围绕“选择资源—编辑内容—生成或发布”组织核心流程。'], ['资源之间存在依赖', '明确知识库与上线应用的引用关系，让删除操作提供可理解的反馈。'], ['角色与数据范围不同', '把功能权限与数据范围分开说明，区分员工、本组织和全局管理。'] ],
@@ -70,7 +70,7 @@
   const sections = [['why','项目背景'],['problems','解决的问题'],['capabilities','产品能力'],['journey','使用流程'],['highlights','核心亮点'],['implementation','实现与体验']];
   const figure = (im, cls = '', priority = false) => `<button type="button" class="story-image ${im.mobile?'is-phone':''} ${cls}" data-zoom="${im.src}" aria-label="放大：${im.alt}"><img src="${im.small}" ${im.smallWidth<im.width?`srcset="${im.small} ${im.smallWidth}w, ${im.src} ${im.width}w" sizes="${im.mobile?'(max-width:600px) 180px, 240px':'(max-width:600px) 90vw, 580px'}"`:''} width="${im.width}" height="${im.height}" alt="${im.alt}" loading="${priority?'eager':'lazy'}" ${priority?'fetchpriority="high"':''} decoding="async"><span class="zoom-hint">放大查看 ↗</span></button>`;
   main.innerHTML = `
-    <section class="story-hero"><div class="story-intro"><p class="story-category">${p.category}</p><h1>${p.name}</h1><p class="story-tagline">${p.line}</p><p class="story-summary">${p.intro}</p><a class="story-primary" href="${p.demo}" target="_blank" rel="noopener">在线体验 <span>↗</span></a><dl class="story-facts"><div><dt>服务对象</dt><dd>${p.audience}</dd></div><div><dt>产品范围</dt><dd>${p.scope}</dd></div></dl></div><div class="hero-picture">${figure(p.hero,'',true)}</div></section>
+    <section class="story-hero"><div class="story-intro"><p class="story-category">${p.category}</p><h1>${p.name}</h1><p class="story-tagline">${p.line}</p><p class="story-summary">${p.intro}</p><a class="story-primary" href="${p.demo}" target="_blank" rel="noopener">在线体验 <span>↗</span></a><dl class="story-facts"><div><dt>服务对象</dt><dd>${p.audience}</dd></div><div><dt>产品范围</dt><dd>${p.scope}</dd></div><div><dt>权限管理</dt><dd>${p.roles}</dd></div></dl></div><div class="hero-picture">${figure(p.hero,'',true)}</div></section>
     <nav class="story-nav" aria-label="项目详情目录">${sections.map(([id,label])=>`<a href="#${id}">${label}</a>`).join('')}</nav>
     <article class="story-body">
       <section id="why" class="story-section"><div class="section-heading"><p>为什么需要它</p><h2>${p.whyTitle}</h2></div><div class="section-copy"><p>${p.why}</p></div></section>
