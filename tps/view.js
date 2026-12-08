@@ -1,16 +1,16 @@
 (() => {
   const roles={
-    user:{title:'TPS · 停车用户端',src:'user/?v=pointer-v2',tip:'可用车辆 DEMO004。搜索 Torino 或点击停车点，开始模拟停车。'},
+    user:{title:'TPS · 停车用户端',src:'user/?v=pointer-v2',tip:'可用车辆 DEMO004。搜索 Torino 或点击停车点，开始停车。'},
     officer:{title:'TPS · 巡查员端',src:'officer/?v=pointer-v2',tip:'开始班次后查询 DEMO001（有效）、DEMO002（过期）或 DEMO003（初始宽限期）。'},
-    manager:{title:'TPS · 管理员端',src:'manager/?v=pointer-v2',tip:'保留原桌面布局，小屏幕可横向滚动；可使用全屏视图。'},
-    system:{title:'TPS · 系统后台',src:'system/admin/',tip:'原 Django / Unfold 界面，演示数据与 Flutter 三端独立保存。'}
+    manager:{title:'TPS · 管理员端',src:'manager/?v=pointer-v2',tip:'可使用全屏视图管理停车区域。'},
+    system:{title:'TPS · 系统后台',src:'system/admin/',tip:''}
   };
   const requested=new URLSearchParams(location.search).get('role');
   const role=Object.hasOwn(roles,requested)?requested:'user',config=roles[role];
   const frame=document.getElementById('app-frame');
   document.title=config.title+'｜在线体验';
   document.getElementById('view-title').textContent=config.title;
-  document.getElementById('login-hint').textContent=role==='system'?'无需登录 · 虚构数据 / 本地保存':'演示登录：demo@tps.example / Demo123!';
+  document.getElementById('login-hint').textContent=role==='system'?'':'登录账号：demo@tps.example / Demo123!';
   document.getElementById('view-tip').textContent=config.tip;
   if(role==='manager'||role==='system')document.body.classList.add('desktop');
   if(role==='system')document.body.classList.add('system');
@@ -29,8 +29,8 @@
     new ResizeObserver(resizePhone).observe(stage);resizePhone();
   }
   document.getElementById('fullscreen').hidden=role!=='manager';
-  frame.title=config.title+'原版界面';frame.src=config.src;
+  frame.title=config.title;frame.src=config.src;
   document.getElementById('reset').addEventListener('click',()=>{
-    if(confirm('清除当前演示的本地修改并恢复初始数据？'))frame.contentWindow.postMessage(role==='system'?'tps-system-reset':'tps-reset',location.origin);
+    if(confirm('恢复初始数据？当前修改将被清除。'))frame.contentWindow.postMessage(role==='system'?'tps-system-reset':'tps-reset',location.origin);
   });
 })();
