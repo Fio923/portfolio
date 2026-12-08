@@ -58,3 +58,11 @@
 .plant-visual .care-moment{z-index:3;left:calc(50% + var(--plant-width)*.32);top:65%}
 @media(max-width:760px){.plant-visual{--plant-width:min(218px,calc(59svh / 2.16),62vw)}.plant-device img{border-radius:25px}.plant-collage{width:100%;height:82%;opacity:.75}.plant-visual .care-moment{left:48%;top:73%;padding:10px 13px;font-size:10px}.plant-visual .care-moment small{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.plant-collage{transform:translate(-50%,-50%)}}
+
+/* Each product gets its own tactile collage, sharing the same quiet composition. */
+.project-collage{position:absolute;left:50%;top:50%;width:min(1200px,100%);height:auto;object-fit:contain;transform:translate(-50%,calc(-50% + var(--drift,0px)*-.2));pointer-events:none;z-index:1;opacity:.92}
+.tps-visual .tps-desktop,.digital-visual .digital-window{z-index:2}
+.tps-visual .tps-mobile{z-index:3}
+.tps-visual .role-path,.digital-visual .permission-strip{z-index:4}
+@media(max-width:760px){.project-collage{width:100%;height:auto;opacity:.8}.digital-collage{top:64%}.digital-visual .digital-window{width:94%;left:3%}.tps-collage{top:70%}.tps-visual .role-path{top:102%}.digital-visual .permission-strip{top:94%}}
+@media(prefers-reduced-motion:reduce){.project-collage{transform:translate(-50%,-50%)}}
