@@ -75,3 +75,14 @@
 .scene-caption h2,.scene-caption p,.scene-links{position:relative;z-index:1}
 @media(max-width:960px) and (min-width:761px){.tps-collages .collage-piece-left,.digital-collages .collage-piece-left{left:10%}.tps-collages .collage-piece-right,.digital-collages .collage-piece-right{left:90%}}
 @media(max-width:760px){.project-collages{z-index:1}.collage-piece{width:72px;opacity:.8}.tps-collages .collage-piece-left,.digital-collages .collage-piece-left{left:12%;top:58%}.tps-collages .collage-piece-right,.digital-collages .collage-piece-right{left:90%;top:62%}.digital-visual .digital-window{width:94%;left:3%}.tps-visual .role-path{top:102%}.digital-visual .permission-strip{top:94%}}
+
+/* Balance each remaining cutout and its interfaces as one centered composition. */
+.composition-window{position:absolute;inset:0;overflow:clip}
+.product-composition{position:absolute;inset:0}
+.tps-visual .product-composition{transform:translateX(-110px)}
+.digital-visual .product-composition{transform:translateX(75px)}
+.product-composition .collage-piece{width:clamp(150px,15vw,205px)}
+.tps-collages .collage-piece-right{top:32%}
+.digital-collages .collage-piece-left{top:12%}
+@media(max-width:960px) and (min-width:761px){.tps-visual .product-composition{transform:translateX(-25px)}.digital-visual .product-composition{transform:translateX(25px)}.product-composition .collage-piece{width:155px}.tps-collages .collage-piece-right{top:38%}.digital-collages .collage-piece-left{top:30%}}
+@media(max-width:760px){.tps-visual .product-composition{transform:none}.digital-visual .product-composition{transform:translateX(5px)}.product-composition .collage-piece{width:88px}.tps-collages .collage-piece-right{top:58%}.digital-collages .collage-piece-left{top:40%}}
