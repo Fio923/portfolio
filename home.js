@@ -18,42 +18,78 @@
   const orbitObserver = new IntersectionObserver(entries => {
     orbitVisible = entries[0].isIntersecting;
     syncOrbitMotion();
+    if(!orbitVisible)stopMagnet();
   }, {threshold: .08});
   orbitObserver.observe(orbitArt);
   document.addEventListener('visibilitychange', syncOrbitMotion);
   reduced.addEventListener('change', syncOrbitMotion);
 
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-  const orbitResponse = orbitArt.querySelector('.orbit-response');
-  let pointerFrame = 0, pointerBounds = null, pointerX = 0, pointerY = 0;
-  function resetOrbitPointer() {
-    cancelAnimationFrame(pointerFrame);pointerFrame = 0;pointerBounds = null;
-    ['--orbit-x','--orbit-y','--orbit-rx','--orbit-ry','--orbit-rz'].forEach(name=>orbitResponse.style.removeProperty(name));
+  const magneticRings = [...orbitArt.querySelectorAll('.orbit-ring')].map((element,i)=>({
+    element,rx:[300,246,182][i],ry:[184,139,95][i],
+    frequency:[10,8.5,7][i],damping:[.76,.7,.65][i],pull:[20,25,29][i],
+    value:[0,0,0,0],velocity:[0,0,0,0],target:[0,0,0,0]
+  }));
+  let magnetFrame=0,magnetTime=0,magnetBounds=null;
+  const magnetAllowed=()=>finePointer.matches&&!reduced.matches&&orbitVisible&&!document.hidden;
+  function drawMagnet(time){
+    magnetFrame=0;
+    if(!magnetAllowed()){stopMagnet();return;}
+    const elapsed=magnetTime?Math.min((time-magnetTime)/1000,.032):1/60;
+    magnetTime=time;
+    let moving=false;
+    // Small integration steps keep spring motion consistent across refresh rates.
+    const count=Math.ceil(elapsed/.008),dt=elapsed/count;
+    for(const ring of magneticRings){
+      for(let step=0;step<count;step++)for(let axis=0;axis<4;axis++){
+        const acceleration=(ring.target[axis]-ring.value[axis])*ring.frequency**2-2*ring.damping*ring.frequency*ring.velocity[axis];
+        ring.velocity[axis]+=acceleration*dt;
+        ring.value[axis]+=ring.velocity[axis]*dt;
+      }
+      for(let axis=0;axis<4;axis++){
+        if(Math.abs(ring.target[axis]-ring.value[axis])>.001||Math.abs(ring.velocity[axis])>.003)moving=true;
+        else{ring.value[axis]=ring.target[axis];ring.velocity[axis]=0;}
+      }
+      const [x,y,turn,stretch]=ring.value;
+      ring.element.setAttribute('transform',`translate(${x.toFixed(3)} ${y.toFixed(3)}) translate(320 320) rotate(${turn.toFixed(3)}) scale(${(1+stretch*.012).toFixed(5)} ${(1-stretch*.018).toFixed(5)}) translate(-320 -320)`);
+    }
+    if(moving)magnetFrame=requestAnimationFrame(drawMagnet);
+    else magnetTime=0;
   }
-  orbitArt.addEventListener('pointerenter',()=>{pointerBounds=orbitArt.getBoundingClientRect();});
+  function startMagnet(){if(!magnetFrame)magnetFrame=requestAnimationFrame(drawMagnet);}
+  function releaseMagnet(){
+    magnetBounds=null;
+    magneticRings.forEach(ring=>ring.target.fill(0));
+    if(magnetAllowed())startMagnet();else stopMagnet();
+  }
+  function stopMagnet(){
+    cancelAnimationFrame(magnetFrame);magnetFrame=0;magnetTime=0;magnetBounds=null;
+    magneticRings.forEach(ring=>{ring.value.fill(0);ring.velocity.fill(0);ring.target.fill(0);ring.element.removeAttribute('transform');});
+  }
+  orbitArt.addEventListener('pointerenter',()=>{magnetBounds=orbitArt.getBoundingClientRect();});
   orbitArt.addEventListener('pointermove',event=>{
-    if(event.pointerType==='touch'||!finePointer.matches||reduced.matches||!orbitVisible||document.hidden)return;
-    pointerX=event.clientX;pointerY=event.clientY;
-    if(pointerFrame)return;
-    pointerFrame=requestAnimationFrame(()=>{
-      pointerFrame=0;
-      const bounds=pointerBounds||(pointerBounds=orbitArt.getBoundingClientRect());
-      const x=Math.max(-1,Math.min(1,(pointerX-bounds.left)/bounds.width*2-1));
-      const y=Math.max(-1,Math.min(1,(pointerY-bounds.top)/bounds.height*2-1));
-      orbitResponse.style.setProperty('--orbit-x',`${(x*8).toFixed(2)}px`);
-      orbitResponse.style.setProperty('--orbit-y',`${(y*6).toFixed(2)}px`);
-      orbitResponse.style.setProperty('--orbit-rx',`${(-y*4).toFixed(2)}deg`);
-      orbitResponse.style.setProperty('--orbit-ry',`${(x*4).toFixed(2)}deg`);
-      orbitResponse.style.setProperty('--orbit-rz',`${(x*1.2).toFixed(2)}deg`);
+    if(event.pointerType==='touch'||!magnetAllowed())return;
+    const bounds=magnetBounds||(magnetBounds=orbitArt.getBoundingClientRect());
+    const px=(event.clientX-bounds.left)/bounds.width*640-320;
+    const py=(event.clientY-bounds.top)/bounds.height*640-320;
+    // Convert the pointer into the tilted ellipse's local coordinate system.
+    const angle=38*Math.PI/180;
+    const x=px*Math.cos(angle)-py*Math.sin(angle),y=px*Math.sin(angle)+py*Math.cos(angle);
+    magneticRings.forEach((ring,i)=>{
+      const radius=Math.hypot(x/ring.rx,y/ring.ry);
+      const proximity=Math.exp(-(((radius-1)/.55)**2));
+      const attraction=.25+.75*proximity;
+      const nx=Math.tanh(x/260),ny=Math.tanh(y/190);
+      ring.target=[nx*ring.pull*attraction,ny*ring.pull*.7*attraction,(nx*.65-ny*.35)*(3+i*1.5)*attraction,proximity];
     });
+    startMagnet();
   },{passive:true});
-  orbitArt.addEventListener('pointerleave',resetOrbitPointer);
-  window.addEventListener('scroll',resetOrbitPointer,{passive:true});
-  window.addEventListener('resize',resetOrbitPointer,{passive:true});
-  document.addEventListener('visibilitychange',resetOrbitPointer);
-  reduced.addEventListener('change',resetOrbitPointer);
-  finePointer.addEventListener('change',resetOrbitPointer);
-
+  orbitArt.addEventListener('pointerleave',releaseMagnet);
+  window.addEventListener('scroll',releaseMagnet,{passive:true});
+  window.addEventListener('resize',stopMagnet,{passive:true});
+  document.addEventListener('visibilitychange',stopMagnet);
+  reduced.addEventListener('change',stopMagnet);
+  finePointer.addEventListener('change',stopMagnet);
 
   const ns = 'http://www.w3.org/2000/svg';
   const trail = document.createElementNS(ns, 'svg');
