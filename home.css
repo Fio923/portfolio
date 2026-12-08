@@ -97,7 +97,7 @@
 .label-b{animation-delay:-2s;animation-duration:8s}.label-c{animation-delay:-4s;animation-duration:9s}.label-d{animation-delay:-1s;animation-duration:7.5s}
 .label-b i svg,.label-d i svg{animation-direction:reverse;animation-duration:18s}
 .orbit-art.is-moving .orbit-svg ellipse,.orbit-art.is-moving .orbit-label,.orbit-art.is-moving .orbit-label i svg{animation-play-state:running}
-@keyframes orbit-sway{from{transform:rotate(-4deg) scale(1,.985)}to{transform:rotate(4deg) scale(.99,1.025)}}
+@keyframes orbit-sway{from{transform:rotate(-9deg) scale(1,.97)}to{transform:rotate(9deg) scale(.98,1.045)}}
 @keyframes orbit-float{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
 @keyframes orbit-star-spin{to{transform:rotate(360deg)}}
 @media(max-width:760px){.orbit-label i{flex-basis:10px;width:10px;height:10px}}
