@@ -22,9 +22,10 @@
       const bezel=parseFloat(shell.paddingLeft)+parseFloat(shell.borderLeftWidth);
       const width=stage.clientWidth-parseFloat(area.paddingLeft)-parseFloat(area.paddingRight)-bezel*2;
       const height=stage.clientHeight-parseFloat(area.paddingTop)-parseFloat(area.paddingBottom)-bezel*2;
-      const scale=Math.min(1,width/413,height/740);
-      device.style.width=`${413*scale+bezel*2}px`;device.style.height=`${740*scale+bezel*2}px`;
-      frame.style.width='413px';frame.style.height='740px';frame.style.transform=`scale(${scale})`;
+      const screenWidth=413,screenHeight=894;
+      const scale=Math.min(1,width/screenWidth,height/screenHeight);
+      device.style.width=`${screenWidth*scale+bezel*2}px`;device.style.height=`${screenHeight*scale+bezel*2}px`;
+      frame.style.width=`${screenWidth}px`;frame.style.height=`${screenHeight}px`;frame.style.transform=`scale(${scale})`;
     }
     new ResizeObserver(resizePhone).observe(stage);resizePhone();
   }
