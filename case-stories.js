@@ -1,22 +1,22 @@
 /* Product stories share a structure; the runnable prototypes keep their own UI. */
 (() => {
   const image = (src, alt, mobile = false) => ({ src, alt, mobile });
-  const plantHome = image('assets/home/plantcare.jpg', 'Plantcare 植物首页，展示植物健康状态与植物列表', true);
+  const plantHome = image('assets/cases/plant-home.jpg?v=phone2', 'Plantcare 植物首页，展示植物健康状态与植物列表', true);
   const userMap = image('assets/gtt/user-map.jpg', 'TPS 用户端地图与停车区域', true);
   const session = image('assets/gtt/user-session.jpg', 'TPS 车辆、停车时长与费用确认', true);
   const officer = image('assets/gtt/officer-check.jpg', '巡查员输入车牌并查看停车会话', true);
   const manager = image('assets/gtt/manager-map.jpg', 'TPS 管理端停车区域地图');
   const admin = image('assets/gtt/system-dashboard.jpg', 'Django 与 Unfold 系统管理后台');
   const digitalHome = image('assets/home/digital-platform.jpg', '数字人平台的播报项目工作空间');
-  const records = image('assets/cases/plant-records.jpg', 'Plantcare 养护记录页面', true);
-  const community = image('assets/cases/plant-community.jpg', 'Plantcare 社区交流页面', true);
+  const records = image('assets/cases/plant-records.jpg?v=phone2', 'Plantcare 养护记录页面', true);
+  const community = image('assets/cases/plant-community.jpg?v=phone2', 'Plantcare 社区交流页面', true);
   const resources = image('assets/cases/digital-resources.jpg', '数字人平台的形象、音色与背景资源');
   const editor = image('assets/cases/digital-editor.jpg', '数字人播报内容与资源配置界面');
   const data = {
     plant: {
       name: 'Plantcare 植物记录', category: '个人产品探索 / 移动应用', line: '让每次照顾，都成为生长的记录。',
       intro: '把植物档案、日常养护与成长变化放在一起，探索一种更容易持续的照护方式。',
-      audience: '日常养植用户', scope: '植物 · 记录 · 社区 · 我的', status: '可交互原型 / 开发探索', hero: plantHome, demo: 'plantcare/', embed: 'plantcare/',
+      audience: '日常养植用户', scope: '植物 · 记录 · 社区 · 我的', status: '可交互原型 / 开发探索', hero: plantHome, demo: 'plantcare/?v=phone2', embed: 'plantcare/?v=phone2',
       whyTitle: '养护发生在今天，变化却要慢慢看。',
       why: '养植物的过程中，照顾与观察往往是零散发生的：浇过水、换了位置、拍了一张新叶，却不容易连成一份可回看的记录。Plantcare 从这个日常场景出发，希望把单次养护与长期变化连接起来。',
       note: '项目起点是个人观察与产品假设，尚未完成系统性用户调研。',
