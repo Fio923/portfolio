@@ -92,7 +92,7 @@
     <dialog class="image-dialog" aria-label="界面大图"><button type="button" id="close-image" aria-label="关闭大图">关闭 ×</button><img alt=""></dialog>`;
 
   const headingStars=[];
-  document.querySelectorAll('.section-heading h2').forEach(heading=>{
+  document.querySelectorAll('.story-intro h1,.section-heading h2').forEach(heading=>{
     const icon=document.createElement('span');
     icon.className='heading-star';icon.setAttribute('aria-hidden','true');
     icon.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 0Q13.2 10.8 24 12Q13.2 13.2 12 24Q10.8 13.2 0 12Q10.8 10.8 12 0Z"/></svg>';
