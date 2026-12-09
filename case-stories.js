@@ -33,17 +33,26 @@
     },
     gtt: {
       name: 'TPS 智能停车系统', category: '课程项目 / 面向 GTT 停车场景', line: '一次停车，连接找位、核验与运营。',
-      intro: '围绕车牌与停车会话，让停车用户、巡查人员和管理者在同一套服务流程中协作。',
+      intro: '为 GTT 的城市停车服务连接地图找位、费用预览、停车缴费与续停，也让区域维护、现场巡查和运营管理使用同一套停车信息。',
       audience: '城市驾车出行者、公共交通与停车服务运营机构', roles: '停车用户 · 巡查员 · 区域管理员 · 系统管理员', scope: '用户端 · 巡查端 · 运营端 · 系统后台', hero: manager, demo: 'tps/', embed: 'tps/view.html?role=user',
-      whyTitle: '让停车服务的每一步，都能在线衔接。',
-      why: 'TPS 是面向意大利 GTT 停车场景开展的课程项目，并作为课程成果提交。项目关注停车服务中的数字化衔接：用户在哪里停车、停车是否仍然有效、管理者如何维护区域与价格。无纸票停车流程将找位、付费、核验与管理连接起来，让停车服务更加便捷。',
-      problems: [ ['找位与付费衔接不直观', '在地图选择区域后，继续选择车辆与时长，确认费用并启动停车。'], ['现场核验需要明确依据', '以车牌查询会话，分别呈现有效、宽限与过期等状态。'], ['区域配置与现场服务脱节', '将区域边界、车位、费率与会话管理放入同一业务体系。'] ],
+      whyTitle: '让用户少绕路，让停车运营更清楚。',
+      why: 'TPS 面向意大利 GTT 的城市停车场景。对驾车出行者来说，停车需要先找到附近可用的区域，再了解费用、完成缴费，并在行程变化时续停。对 GTT 来说，停车区域、车位、计费政策和现场巡查需要统一管理。TPS 将这些环节放在同一套系统中，以车辆和停车会话连接用户服务与企业运营。',
+      problems: [ ['不知道附近哪里能停', '通过 GPS 定位、距离筛选和地图搜索查找停车区域，查看位置、距离与可用车位，减少盲目绕行。'], ['费用与停车时间不容易掌握', '选择车辆和时长时预览价格及结束时间，停车后查看会话并在线续停，方便安排后续行程。'], ['停车服务与运营信息分散', '将地图边界、车位、费率、停车会话与巡查记录关联起来，方便 GTT 维护服务与核对现场状态。'] ],
       hub: '停车会话', hubSub: '车牌连接四个端',
-      capabilities: [ ['停车用户', '查找区域、选择车辆、确认费用，启动、查看和延长停车会话。'], ['巡查人员', '开始班次、输入或识别车牌，核验状态并按规则记录违规。'], ['运营管理', '维护授权区域、车位与日夜费率，通过费用模拟查看配置结果。'], ['系统后台', '维护账号与城市权限、停车资源、会话、申诉与全局规则。'] ],
+      capabilities: [ ['停车用户', 'GPS 定位与附近停车搜索、查看距离及车位，管理车辆、预览费用、缴费停车、查看会话并续停。'], ['巡查人员', '开始班次、输入或识别车牌，核验状态并按规则记录违规。'], ['运营管理', '在地图上维护多边形停车边界、车位和费率，配置日夜时段与梯度规则，查看会话、车位占用和收入统计。'], ['系统后台', '维护账号与城市权限、停车资源、会话、申诉与全局规则。'] ],
       journeyTitle: '跟随一次停车，看四个端如何接力。',
-      steps: [ ['地图找位', '停车用户在地图中选择停车区域，查看位置与相关信息。', userMap], ['确认停车', '选择车辆和时长，查看费用与预计结束时间，再确认支付。', session], ['现场核验', '巡查人员按车牌查询同一次停车，判断当前会话状态。', officer], ['区域运营', '管理者维护停车区域、边界和费率，让用户端的停车信息有据可依。', manager], ['全局管理', '系统后台维护跨区域权限与全局规则，和区域运营职责区分。', admin] ],
-      highlightTitle: '同一辆车，不同状态有不同反馈。',
-      highlights: [ ['停车前看清费用', '调整停车时长时同步展示价格与结束时间，帮助用户在确认前理解本次停车。'], ['核验状态分开处理', '有效会话、宽限期、无有效会话与未注册车牌分别反馈，避免将所有异常等同于违规。'], ['地图也是管理工具', '通过多边形编辑停车边界；配置日夜或分段费率后，可用费用模拟器检查结果。'] ],
+      steps: [ ['地图找位', '定位当前位置，筛选 10 公里内的停车区域；搜索地点并查看距离、车位和地图边界，选择适合的停车位置。', userMap], ['确认停车', '选择车辆与停车时长，预览费用和结束时间，再确认缴费；停车后可查看当前会话，并按行程需要延长停车。', session], ['现场核验', '巡查人员按车牌查询同一次停车，判断当前会话状态。', officer], ['区域运营', '管理者维护停车区域、边界和费率，让用户端的停车信息有据可依。', manager], ['全局管理', '系统后台维护跨区域权限与全局规则，和区域运营职责区分。', admin] ],
+      highlightTitle: '从附近找位，到 GTT 的日常运营。',
+      highlights: [
+        ['GPS 定位与附近找位', '以当前位置为中心筛选 10 公里内的停车区域，结合搜索、地图标记与距离显示寻找停车位置。用户可以先判断远近、查看可用车位，再决定停在哪里，减少在陌生区域反复寻找。'],
+        ['车辆、缴费与续停在同一处', '用户选择已登记车辆和停车时长后即可开始停车，后续可查看当前会话、结束时间并延长时长。以车牌关联停车记录，方便用户管理多辆车，也方便现场核验停车凭据。'],
+        ['先看价格，再决定停多久', '停车时长变化时同步展示预计费用与结束时间，用户在确认前就能比较时间和成本。计价信息与停车区域关联，让用户知道这次停车采用哪一套费率，减少对费用的不确定感。'],
+        ['按区域配置梯度计费', '支持按日、线性小时费率和时长区间倍率等计费方式，并可配置日间、夜间的基础费率与时段。梯度规则按总停车时长匹配区间，以“基础小时费率 × 时长 × 区间倍率”计算预估费用，方便 GTT 针对不同区域设置停车价格。'],
+        ['用多边形表达实际停车范围', '管理者在地图上绘制、调整停车区域的多边形边界，让沿街车位和不规则场地都能按实际范围表达。用户看到的不只是一个位置标记，GTT 也能把区域边界与对应车位、价格和会话关联管理。'],
+        ['让现场巡查有明确依据', '巡查员可输入或识别车牌，查询对应停车会话，区分有效停车、宽限、过期及未注册车辆，并按规则处理违规记录。停车信息与现场车辆对应，方便核对，也避免把不同状态一概视为违规。'],
+        ['覆盖停车服务的完整流程', '用户端负责找位与停车，巡查端负责现场核验，区域管理端维护停车资源和费率，系统后台管理账户、城市权限、申诉及全局规则。四个端围绕同一停车会话协作，让 GTT 能统一衔接服务、巡查与管理。'],
+        ['把运营情况放回地图与数据', '区域管理中可查看停车会话、车位占用、当日进场与收入等信息，并用价格试算检查费率配置。GTT 可以据此了解各区域的使用情况、核对收费规则，为车位维护和运营安排提供依据。']
+      ],
       tech: [ ['多端界面', 'Flutter'], ['接口与业务规则', 'Django / Django Admin / Unfold'], ['业务数据', 'PostgreSQL'] ],
     },
     digital: {
@@ -77,7 +86,7 @@
       <section id="problems" class="story-section"><div class="section-heading"><p>解决什么问题</p><h2>从使用中的困难，找到产品的切入点。</h2></div><div class="problem-list">${p.problems.map(([a,b])=>`<div><h3>${a}</h3><span aria-hidden="true">→</span><p>${b}</p></div>`).join('')}</div></section>
       <section id="capabilities" class="story-section"><div class="section-heading"><p>产品能力</p><h2>${key==='gtt'?'四个端，围绕同一次停车协作。':key==='plant'?'五个功能模块，串起完整的养植生活。':'把内容任务与管理能力连接起来。'}</h2></div><div class="capability-layout"><div class="capability-orbit ${p.capabilities.length===5?'has-five-nodes':''}"><svg viewBox="0 0 500 400" aria-hidden="true"><ellipse cx="250" cy="200" rx="170" ry="125"/><path d="M250 75V325M80 200H420"/></svg><div class="capability-center"><strong>${p.hub}</strong><small>${p.hubSub}</small></div>${p.capabilities.map(([a],i)=>`<button type="button" class="orbit-node node-${i}" data-capability="${i}" aria-pressed="${i===0}">${a}</button>`).join('')}</div><div class="capability-detail" aria-live="polite"><span class="detail-mark">✦</span><h3 id="capability-title">${p.capabilities[0][0]}</h3><p id="capability-description">${p.capabilities[0][1]}</p><small>点击图中的节点，查看每一部分。</small></div></div></section>
       <section id="journey" class="story-section"><div class="section-heading"><p>如何使用</p><h2>${p.journeyTitle}</h2></div><div class="journey-steps ${key==='plant'?'plant-journey':''}" role="group" aria-label="选择流程步骤">${p.steps.map(([a],i)=>`<button type="button" data-step="${i}" aria-pressed="${i===0}"><span>${i+1}</span>${a}</button>`).join('')}</div><div class="journey-stage"><div id="journey-image">${figure(p.steps[0][2])}</div><div class="journey-explanation" aria-live="polite"><p id="journey-count">1 / ${p.steps.length}</p><h3 id="journey-title">${p.steps[0][0]}</h3><p id="journey-description">${p.steps[0][1]}</p><button type="button" id="next-step" class="text-action">下一步 →</button></div></div><p class="story-note">点击步骤切换实际界面，点击图片可放大查看。</p></section>
-      <section id="highlights" class="story-section"><div class="section-heading"><p>功能与交互亮点</p><h2>${p.highlightTitle}</h2></div><div class="highlight-list">${p.highlights.map(([a,b])=>`<div><h3>${a}</h3><p>${b}</p></div>`).join('')}</div>${key==='plant'?`<div class="plant-ai-flow" aria-label="植物记录与 AI 分析流程"><div class="ai-flow-heading"><span class="detail-mark" aria-hidden="true">✦</span><h3>把植物的时间线，变成 AI 的分析依据。</h3></div><ol><li><span>持续记录</span><p>照片 · 浇水 · 施肥 · 修剪</p></li><li><span>发送植物卡片</span><p>档案与历史记录进入 AI 对话</p></li><li><span>分析变化趋势</span><p>健康状态 · 可能病因 · 养护建议</p></li><li><span>调整并继续记录</span><p>观察变化，更新照护方式</p></li></ol></div>`:''}<div id="rule-demo" class="rule-demo"></div></section>
+      <section id="highlights" class="story-section"><div class="section-heading"><p>${key==='gtt'?'产品亮点':'功能与交互亮点'}</p><h2>${p.highlightTitle}</h2></div><div class="highlight-list ${key==='gtt'?'tps-highlights':''}">${p.highlights.map(([a,b])=>`<div><h3>${a}</h3><p>${b}</p></div>`).join('')}</div>${key==='plant'?`<div class="plant-ai-flow" aria-label="植物记录与 AI 分析流程"><div class="ai-flow-heading"><span class="detail-mark" aria-hidden="true">✦</span><h3>把植物的时间线，变成 AI 的分析依据。</h3></div><ol><li><span>持续记录</span><p>照片 · 浇水 · 施肥 · 修剪</p></li><li><span>发送植物卡片</span><p>档案与历史记录进入 AI 对话</p></li><li><span>分析变化趋势</span><p>健康状态 · 可能病因 · 养护建议</p></li><li><span>调整并继续记录</span><p>观察变化，更新照护方式</p></li></ol></div>`:''}<div id="rule-demo" class="rule-demo"></div></section>
       <section id="implementation" class="story-section"><div class="section-heading"><p>如何实现</p><h2>让产品流程，落到可体验的界面。</h2></div><div class="tech-flow" aria-label="实现结构">${p.tech.map(([a,b])=>`<div><small>${a}</small><strong>${b}</strong></div>`).join('')}</div><div class="try-section"><div><h3>现在，亲手试一下。</h3><p>进入产品，探索完整的使用流程。</p></div><div class="try-actions"><button type="button" class="story-primary" id="load-demo">在本页试用</button><a href="${p.demo}" target="_blank" rel="noopener">打开独立体验 ↗</a></div></div><div id="embedded-demo" class="embedded-demo" hidden></div></section>
     </article>
     <dialog class="image-dialog" aria-label="界面大图"><button type="button" id="close-image" aria-label="关闭大图">关闭 ×</button><img alt=""></dialog>`;
@@ -112,12 +121,8 @@
   });
 
   const demo=document.querySelector('#rule-demo');
-  if(key==='plant') {
+  if(key==='plant'||key==='gtt') {
     demo.remove();
-  } else if(key==='gtt') {
-    const states=[['有效会话','可以正常停车','展示当前会话与结束时间，现场核对车辆状态。'],['宽限期','先区分宽限状态','与无有效会话区分，避免直接合并为违规。'],['无有效会话','进入规则判断','已注册车辆可按当前条件进入违规记录流程。'],['未注册车牌','提示未找到车辆','请先核对车牌与车辆登记信息。']];
-    demo.innerHTML=`<div class="rule-heading"><h3>查看不同停车状态</h3></div><div class="rule-switch">${states.map(([a],i)=>`<button type="button" data-state="${i}" aria-pressed="${i===0}">${a}</button>`).join('')}</div><div class="rule-result" aria-live="polite"><span class="state-dot"></span><div><h4 id="state-title">${states[0][1]}</h4><p id="state-description">${states[0][2]}</p></div></div>`;
-    demo.querySelectorAll('[data-state]').forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.state);demo.querySelectorAll('[data-state]').forEach(n=>n.setAttribute('aria-pressed',String(n===b)));demo.querySelector('#state-title').textContent=states[i][1];demo.querySelector('#state-description').textContent=states[i][2];demo.querySelector('.rule-result').dataset.state=String(i);}));
   } else {
     demo.innerHTML='<div class="rule-heading"><h3>知识库引用与删除</h3></div><label class="reference-toggle"><input type="checkbox" id="has-reference" checked> 已上线问答应用正在引用这个知识库</label><div class="library-row"><div><strong>产品服务知识库</strong><small id="reference-status">被“服务助手”引用</small></div><button type="button" id="delete-library">删除知识库</button></div><p id="library-feedback" class="library-feedback" aria-live="polite">选择引用状态，查看知识库是否可以删除。</p><button type="button" id="reset-library" class="text-action">重置 ↺</button>';
     let pending=false,deleted=false;
